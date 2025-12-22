@@ -1,0 +1,45 @@
+<mat-card>
+  <mat-card-header>
+    <mat-icon>menu_book</mat-icon>
+    <span>Books</span>
+    <button mat-raised-button color="primary" (click)="openCreateDialog()" style="margin-left: auto;">
+      <mat-icon>add</mat-icon> Add Book
+    </button>
+  </mat-card-header>
+  <mat-card-content>
+    <mat-form-field appearance="outline" style="width:100%">
+      <mat-label>Search books</mat-label>
+      <input matInput [(ngModel)]="searchText" placeholder="Title or Author">
+    </mat-form-field>
+    <table mat-table [dataSource]="filteredBooks" class="mat-elevation-z2" style="width:100%; margin-top:1rem;">
+      <ng-container matColumnDef="cover">
+        <th mat-header-cell *matHeaderCellDef>Cover</th>
+        <td mat-cell *matCellDef="let book">
+          <img [src]="book.coverUrl || 'https://via.placeholder.com/40x60?text=Book'" alt="cover"
+            style="border-radius:4px; width:40px; height:60px;">
+        </td>
+      </ng-container>
+      <ng-container matColumnDef="title">
+        <th mat-header-cell *matHeaderCellDef>Title</th>
+        <td mat-cell *matCellDef="let book">{{ book.title }}</td>
+      </ng-container>
+      <ng-container matColumnDef="author">
+        <th mat-header-cell *matHeaderCellDef>Author</th>
+        <td mat-cell *matCellDef="let book">{{ book.author }}</td>
+      </ng-container>
+      <ng-container matColumnDef="actions">
+        <th mat-header-cell *matHeaderCellDef>Actions</th>
+        <td mat-cell *matCellDef="let book">
+          <button mat-icon-button color="primary" (click)="openEditDialog(book)" matTooltip="Edit">
+            <mat-icon>edit</mat-icon>
+          </button>
+          <button mat-icon-button color="warn" (click)="deleteBook(book)" matTooltip="Delete">
+            <mat-icon>delete</mat-icon>
+          </button>
+        </td>
+      </ng-container>
+      <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+      <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+    </table>
+  </mat-card-content>
+</mat-card>

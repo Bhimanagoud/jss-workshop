@@ -1,0 +1,18 @@
+<mat-card>
+  <mat-card-header>
+    <mat-icon>feedback</mat-icon>
+    <span>Student Feedback</span>
+  </mat-card-header>
+  <mat-card-content>
+    <form (ngSubmit)="submitFeedback()">
+      <mat-form-field appearance="fill" style="width:100%">
+        <mat-label>Your feedback</mat-label>
+        <textarea matInput [(ngModel)]="feedbackText" name="feedbackText" rows="4"></textarea>
+      </mat-form-field>
+      <button mat-raised-button color="primary" type="submit">Submit</button>
+    </form>
+    <div *ngIf="submitted" style="margin-top:1rem; color:green;">
+      Thank you for your feedback!
+    </div>
+  </mat-card-content>
+</mat-card>

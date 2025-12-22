@@ -1,0 +1,20 @@
+image:
+  repository: book-library-backend
+  pullPolicy: IfNotPresent
+  tag: "latest"
+
+service:
+  type: ClusterIP
+  port: 8080
+
+ingress:
+  enabled: true
+  host: library.local
+  path: /api
+
+postgres:
+  image: postgres:15
+  username: postgres
+  password: password
+  database: librarydb
+  storage: 1Gi

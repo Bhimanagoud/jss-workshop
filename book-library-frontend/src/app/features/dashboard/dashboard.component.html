@@ -1,0 +1,29 @@
+<div class="dashboard">
+  <div class="stats">
+    <mat-card *ngFor="let stat of stats" class="stat-card">
+      <mat-card-header>
+        <mat-icon>{{ stat.icon }}</mat-icon>
+        <span>{{ stat.label }}</span>
+      </mat-card-header>
+      <mat-card-content>
+        <h2>{{ stat.value }}</h2>
+      </mat-card-content>
+    </mat-card>
+  </div>
+  <div class="recent-activity">
+    <mat-card>
+      <mat-card-header>
+        <mat-icon>history</mat-icon>
+        <span>Recent Activity</span>
+      </mat-card-header>
+      <mat-card-content>
+        <ul>
+          <li *ngFor="let activity of recentActivity">
+            <mat-icon>{{ activity.type }}</mat-icon>
+            {{ activity.text }}
+          </li>
+        </ul>
+      </mat-card-content>
+    </mat-card>
+  </div>
+</div>

@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Navigation Test</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+        }
+
+        .test-section {
+            margin: 20px 0;
+            padding: 15px;
+            border: 1px solid #ccc;
+        }
+
+        button {
+            padding: 10px 20px;
+            margin: 5px;
+            cursor: pointer;
+        }
+
+        .success {
+            color: green;
+        }
+
+        .error {
+            color: red;
+        }
+    </style>
+</head>
+
+<body>
+    <h1>Navigation Test Page</h1>
+
+    <div class="test-section">
+        <h2>Test 1: Open Your App</h2>
+        <p>1. Open <a href="http://localhost:4200" target="_blank">http://localhost:4200</a> in a new tab</p>
+        <p>2. Try clicking on the sidebar navigation items</p>
+        <p>3. Come back here and report what happens</p>
+    </div>
+
+    <div class="test-section">
+        <h2>Test 2: Check Console</h2>
+        <p>1. On your app page, press F12 to open Developer Tools</p>
+        <p>2. Click the "Console" tab</p>
+        <p>3. Click a navigation item in the sidebar</p>
+        <p>4. Do you see any red error messages?</p>
+        <p>5. Copy and share any error messages you see</p>
+    </div>
+
+    <div class="test-section">
+        <h2>Test 3: Direct URL Navigation</h2>
+        <p>Try these direct links - do they work?</p>
+        <ul>
+            <li><a href="http://localhost:4200/dashboard" target="_blank">Dashboard</a></li>
+            <li><a href="http://localhost:4200/student" target="_blank">Students</a></li>
+            <li><a href="http://localhost:4200/book" target="_blank">Books</a></li>
+            <li><a href="http://localhost:4200/assignment" target="_blank">Assignments</a></li>
+            <li><a href="http://localhost:4200/notification" target="_blank">Notifications</a></li>
+        </ul>
+    </div>
+
+    <div class="test-section">
+        <h2>Test 4: What Happens When You Click?</h2>
+        <p>When you click a sidebar navigation item, what happens?</p>
+        <ul>
+            <li>[ ] Nothing happens at all</li>
+            <li>[ ] URL changes but page doesn't load</li>
+            <li>[ ] Page flashes but goes back to same page</li>
+            <li>[ ] Error message appears</li>
+            <li>[ ] Something else (describe below)</li>
+        </ul>
+    </div>
+
+    <div class="test-section">
+        <h2>Test 5: Browser Information</h2>
+        <p>What browser are you using?</p>
+        <p id="browser-info"></p>
+        <script>
+            document.getElementById('browser-info').textContent = navigator.userAgent;
+        </script>
+    </div>
+
+    <div class="test-section">
+        <h2>Instructions</h2>
+        <p><strong>Please share the results of these tests so I can help you fix the navigation issue.</strong></p>
+        <p>Specifically, I need to know:</p>
+        <ol>
+            <li>What happens when you click sidebar items?</li>
+            <li>Any error messages in the console?</li>
+            <li>Do the direct URL links (Test 3) work?</li>
+            <li>What browser are you using?</li>
+        </ol>
+    </div>
+</body>
+
+</html>
